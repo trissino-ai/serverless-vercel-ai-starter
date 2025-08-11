@@ -1,6 +1,10 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
 import { generateText } from 'ai';
 import { openai } from '@ai-sdk/openai';
+import { register as registerOTelFI } from './instrumentation';
+
+// Initialize instrumentation once per runtime instance
+registerOTelFI();
 
 interface RequestBody {
   message: string;
@@ -56,6 +60,7 @@ Please respond with:
 1. A warm greeting acknowledging their message
 2. A thoughtful, inspiring quote or wisdom for the day
 3. Keep it friendly and encouraging`,
+      experimental_telemetry: { isEnabled: true },
     });
 
     const result = {

@@ -22,6 +22,8 @@ const serverlessConfiguration: AWS = {
     environment: {
       NODE_ENV: '${env:NODE_ENV, "development"}',
       OPENAI_API_KEY: '${env:OPENAI_API_KEY}',
+      FI_API_KEY: '${env:FI_API_KEY}',
+      FI_SECRET_KEY: '${env:FI_SECRET_KEY}',
     },
   },
   functions: {
